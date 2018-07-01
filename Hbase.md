@@ -33,6 +33,11 @@
 3. 不涉及表之间复杂关联
 4. 比如：长期日志记录存储、数据库历史数据存储。
 
+# rowkey的设计方法
+1. rowkey前缀尽量随机，让region上数据的分布更均匀，比如使使用hash、md5。
+2. 必出现的查询维度放在左边，方便scan查询。
+3. 时间戳常放在右边，方便符合指定条件下一定时间内范围scan。
+
 # 参考
 
 https://blog.csdn.net/xgjianstart/article/details/53290155
