@@ -5,7 +5,7 @@
 # Hbase主要特点
 1. 分布式数据库，底层存储基于HDFS。
 2. 基于列的存储，与mysql基于行的存储不同，易于稀疏存储、压缩。
-3. 有rowkey，columnfamily的概念，每行数据有rowkey，有一到多个columnfamily，每个columnfamily中有多个column，每行数据的。columnfamily或column可以不同。适合存储非结构化的数据。将数据按rowkey分组后，每组内的一个columnfamily下的全部列存储在一个hfile中。
+3. 有rowkey，columnfamily的概念，每行数据有rowkey，有一到多个columnfamily，每个columnfamily中有多个column，每行数据的column可以不同。适合存储非结构化的数据。将数据按rowkey分组后，每组内的一个columnfamily下的全部列存储在一个hfile中。
 4. 只有插入、删除、读取操作，没有更新操作。插入时如果rowkey已经存在，会通过version来标识记录的新旧程度，这样可保存同一个rowkey多版本的数据。version通过插入的时间戳timestamp实现，如果用户没有指定，就自动使用插入时的timestamp。
 5. 易扩展，上层基于regionserver的行方向处理能力扩展，底层基于hdfs的存储扩展。
 6. 支持rowkey查询，rowkey scan查询，全表查询。
