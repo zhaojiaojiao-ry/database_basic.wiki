@@ -27,8 +27,13 @@
 > 1. client->zookeeper，zookeeper保存了含有root数据的region server地址，通过root region server拿到meta数据，查询meta数据得到client需要的region server地址，返回给client。client会缓存region server地址，用于之后的请求。
 > 2. 读region的storemem内存，如果读不到，再读storefile。
 
+# HBase适用场景
+1. 海量数据存储
+2. 可以用rowkey做查询或范围查询
+3. 不涉及表之间复杂关联
+4. 比如：长期日志记录存储、数据库历史数据存储。
 
-参考：
+# 参考
 
 https://blog.csdn.net/xgjianstart/article/details/53290155
 
